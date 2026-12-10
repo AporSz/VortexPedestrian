@@ -9,9 +9,9 @@
 #include <float.h>
 #include <time.h>  
 
-//#define POSITIONS // Store Positions
-//#define ANGULARMOM_TIMESERIES // Store Angular Momentum Time Series
-//#define MEAN_ANGULARMOM // Store Mean Angular Momentum Simulation
+#define POSITIONS // Store Positions
+#define ANGULARMOM_TIMESERIES // Store Angular Momentum Time Series
+#define MEAN_ANGULARMOM // Store Mean Angular Momentum Simulation
 
 #define pi 3.141592653589
 #define sod sizeof(double)
@@ -115,7 +115,7 @@ int main(int argc, char **argv){
 
             #ifdef ANGULARMOM_TIMESERIES
             char filename1[100];
-            sprintf(filename1,"YourFileName",N,gamma_wall);
+            sprintf(filename1, "./simulation_output/angmom_ts/angmom_ts_N%d_gamma%.2f.txt", N, gamma_wall);
             FILE *file1 = fopen(filename1, "w");
         
             for (int i=0; i<iters; i++){
@@ -129,7 +129,7 @@ int main(int argc, char **argv){
 
             #ifdef MEAN_ANGULARMOM
             char filename2[100];
-            sprintf(filename2,"YourFileName",N,gamma_wall);
+            sprintf(filename2, "./simulation_output/angmom_mean/angmom_mean_N%d_gamma%.2f.txt", N, gamma_wall);
             FILE *file2 = fopen(filename2, "w");
 
             for (int rep=0; rep < reps; rep++){
@@ -232,7 +232,7 @@ void simulate(int rep,int iters, int N, int N_CCW, int N_CW,int TP, double Ped_E
     FILE *file4;
     if(rep%1 == 0){
         char filename[100];
-        sprintf(filename,"YourFileName",N,rep);
+        sprintf(filename,  "./simulation_output/positions/positions_N%d_rep%d.txt", N, rep);
         file4 = fopen(filename, "w");   
     }
     #endif
